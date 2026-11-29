@@ -68,6 +68,7 @@ describe("asManyWorkers", () => {
 					delimiter: "\n",
 					concurrency: 2,
 				})) {
+					// oxlint-disable-next-line typescript/no-meaningless-void-operator
 					void _
 				}
 			})()

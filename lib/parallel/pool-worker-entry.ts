@@ -225,4 +225,5 @@ port.on("message", (raw: unknown) => {
 })
 
 // Reference this value so bundlers keep the construction-time payload wired. The pool forwards it as `userData`.
+// oxlint-disable-next-line typescript/no-meaningless-void-operator
 void workerData

@@ -73,6 +73,7 @@ describe("zip closes both sides on early exit", () => {
 
 		// oxlint-disable-next-line no-unreachable-loop
 		for (const _ of zipSync(a(), b())) {
+			// oxlint-disable-next-line typescript/no-meaningless-void-operator
 			void _
 
 			break
@@ -102,6 +103,7 @@ describe("zip closes both sides on early exit", () => {
 
 		// oxlint-disable-next-line no-unreachable-loop
 		for await (const _ of zipAsync(a(), b())) {
+			// oxlint-disable-next-line typescript/no-meaningless-void-operator
 			void _
 
 			break

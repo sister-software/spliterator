@@ -112,6 +112,7 @@ describe("pooled asManyWorkers early exit", () => {
 				batchSize: 4,
 				pool,
 			})) {
+				// oxlint-disable-next-line typescript/no-meaningless-void-operator
 				void _
 
 				break
@@ -174,6 +175,7 @@ describe("runPool source closure", () => {
 
 		// oxlint-disable-next-line no-unreachable-loop
 		for await (const _ of runPool([worker], source(), 10)) {
+			// oxlint-disable-next-line typescript/no-meaningless-void-operator
 			void _
 
 			break

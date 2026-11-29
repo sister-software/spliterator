@@ -850,7 +850,9 @@ export class AsyncSequence<T> implements AsyncIterableIterator<T>, AsyncDisposab
 					controller.enqueue(value)
 				}
 			},
-			cancel: async () => void (await iterator.return?.()),
+			cancel: async () => {
+				await iterator.return?.()
+			},
 		})
 	}
 

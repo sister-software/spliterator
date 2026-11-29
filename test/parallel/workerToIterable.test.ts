@@ -51,6 +51,7 @@ describe("workerToIterable", () => {
 		await expect(
 			(async () => {
 				for await (const _ of it) {
+					// oxlint-disable-next-line typescript/no-meaningless-void-operator
 					void _
 				}
 			})()

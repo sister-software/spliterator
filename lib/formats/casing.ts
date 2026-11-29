@@ -22,8 +22,8 @@ const SPLIT_UPPER_UPPER = /(\p{Lu})([\p{Lu}][\p{Ll}])/gu
 const STRIP_NON_WORD = /[^\p{L}\d]+/giu
 
 function splitWords(input: string): string[] {
-	let result = input.trim().replace(SPLIT_LOWER_UPPER, "$1\0$2").replace(SPLIT_UPPER_UPPER, "$1\0$2")
-	result = result.replace(STRIP_NON_WORD, "\0")
+	let result = input.trim().replaceAll(SPLIT_LOWER_UPPER, "$1\0$2").replaceAll(SPLIT_UPPER_UPPER, "$1\0$2")
+	result = result.replaceAll(STRIP_NON_WORD, "\0")
 
 	let start = 0
 	let end = result.length
