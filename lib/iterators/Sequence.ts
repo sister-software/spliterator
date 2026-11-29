@@ -153,7 +153,9 @@ export class Sequence<T> implements IterableIterator<T>, Disposable {
 	}
 
 	#openUpstream(): Iterator<unknown> {
-		if (this.#upstream) return this.#upstream
+		if (this.#upstream) {
+			return this.#upstream
+		}
 
 		const source = this.#source
 		const resolved = typeof source === "function" ? source() : source
@@ -479,7 +481,9 @@ export class Sequence<T> implements IterableIterator<T>, Disposable {
 
 		// A satisfied `take` closes the source before pulling again. `take(5)` must not read the sixth row of a huge file.
 		for (const index of this.#takeIndices) {
-			if (budgets[index]! <= 0) return this.#finish()
+			if (budgets[index]! <= 0) {
+				return this.#finish()
+			}
 		}
 
 		let upstream: Iterator<unknown>
@@ -532,7 +536,9 @@ export class Sequence<T> implements IterableIterator<T>, Disposable {
 						}
 
 						case OP_TAKE: {
-							if (budgets[i]! <= 0) return this.#finish()
+							if (budgets[i]! <= 0) {
+								return this.#finish()
+							}
 
 							budgets[i]!--
 

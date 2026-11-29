@@ -576,7 +576,9 @@ export class Spliterator<R extends Uint8Array | DataView | ArrayBuffer = Uint8Ar
 		// Loop rather than recurse: a long run of skipped (empty or dropped) ranges would
 		// otherwise grow the call stack one frame per skip and overflow.
 		while (true) {
-			if (this.#done || this.#yieldCount >= this.#yieldStopCount) return this.#finalize()
+			if (this.#done || this.#yieldCount >= this.#yieldStopCount) {
+				return this.#finalize()
+			}
 
 			if (!this.#indices.size) {
 				this.#fill()

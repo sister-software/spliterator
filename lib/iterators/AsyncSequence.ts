@@ -484,9 +484,13 @@ export class AsyncSequence<T> implements AsyncIterableIterator<T>, AsyncDisposab
 	 * file.
 	 */
 	async #openUpstream(): Promise<AsyncIterator<unknown> | Iterator<unknown>> {
-		if (this.#upstream) return this.#upstream
+		if (this.#upstream) {
+			return this.#upstream
+		}
 
-		if (this.#syncUpstream) return this.#syncUpstream
+		if (this.#syncUpstream) {
+			return this.#syncUpstream
+		}
 
 		const source = this.#source
 		const resolved = typeof source === "function" ? await source() : source
@@ -882,7 +886,9 @@ export class AsyncSequence<T> implements AsyncIterableIterator<T>, AsyncDisposab
 
 		// A satisfied `take` closes the source before pulling again. `take(5)` must not read the sixth row of a huge file.
 		for (const index of this.#takeIndices) {
-			if (budgets[index]! <= 0) return this.#finish()
+			if (budgets[index]! <= 0) {
+				return this.#finish()
+			}
 		}
 
 		// Opening is async, but after the first pull the upstream is in hand. Awaiting the opener each time would put an

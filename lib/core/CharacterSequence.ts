@@ -73,12 +73,16 @@ export function normalizeCharacterInput(input: CharacterSequenceInput): Uint8Arr
 			// haystack must not be copied on the way in. `ArrayBuffer` and `DataView` are declared
 			// inputs and previously threw: neither carries `length`, and neither is iterable.
 			if (input instanceof Uint8Array) return input
+
 			if (ArrayBuffer.isView(input)) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
+
 			if (input instanceof ArrayBuffer) return new Uint8Array(input)
+
 			// A plain array-like (`number[]`) is a different type from Uint8Array. Copy it rather
 			// than returning a value whose `search` method would index a boxed array.
 			if (isArrayLike<number>(input)) return Uint8Array.from(input)
 			if (Symbol.iterator in input) return Uint8Array.from(input)
+
 			throw new TypeError(`Invalid delimiter type.`)
 		default:
 			throw new TypeError(`Invalid delimiter type.`)

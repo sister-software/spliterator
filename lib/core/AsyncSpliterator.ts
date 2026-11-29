@@ -741,7 +741,9 @@ export class AsyncSpliterator<R extends Uint8Array | DataView | ArrayBuffer = Ui
 		// Loop rather than recurse: a long run of skipped (empty or dropped) ranges would
 		// otherwise grow the call stack one frame per skip and overflow.
 		while (true) {
-			if (this.#done || this.#yieldCount >= this.#yieldStopCount) return this.#finalize()
+			if (this.#done || this.#yieldCount >= this.#yieldStopCount) {
+				return this.#finalize()
+			}
 
 			if (!this.#indices.size) {
 				await this.#fill()
@@ -806,7 +808,9 @@ export class AsyncSpliterator<R extends Uint8Array | DataView | ArrayBuffer = Ui
 	 * is valid until the next pull, when buffer compression may slide the bytes beneath it.
 	 */
 	public async nextWindow(): Promise<IteratorResult<Uint8Array, undefined>> {
-		if (this.#done) return this.#finalize()
+		if (this.#done) {
+			return this.#finalize()
+		}
 
 		if (!this.#indices.size) {
 			await this.#fill()
