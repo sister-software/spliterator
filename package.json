@@ -1,6 +1,6 @@
 {
 	"name": "spliterator",
-	"version": "10.1.1",
+	"version": "11.0.0",
 	"description": "Line-delimited iterator library for CSV, NDJSON, and other delimited formats.",
 	"keywords": [
 		"async-iterable",
